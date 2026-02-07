@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nibedita 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ff8fa3,#ff4d6d,#b5179e);
+  font-family:Poppins;
+  overflow:hidden;
+  color:white;
+}
+
+.app{
+  width:360px;
+  height:640px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  box-shadow:0 40px 90px rgba(0,0,0,.45);
+  overflow:hidden;
+  position:relative;
+  animation:heartbeat 2s infinite;
+}
+
+/* LOCK */
+.lock{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(160deg,#ff4d6d,#ff758f);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  text-align:center;
+}
+
+.lock h1{
+  font-family:'Dancing Script';
+  font-size:34px;
+}
+
+.unlock{
+  margin-top:20px;
+  padding:12px 30px;
+  background:white;
+  color:#ff4d6d;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* MAIN */
+.main{
+  padding:25px;
+  opacity:0;
+  transition:1s;
+}
+.main.show{opacity:1}
+
+.name{
+  font-family:'Dancing Script';
+  font-size:32px;
+  min-height:40px;
+}
+
+.chat{
+  margin-top:20px;
+  height:300px;
+  overflow-y:auto;
+}
+
+.msg{
+  background:rgba(255,255,255,0.18);
+  padding:10px 15px;
+  border-radius:18px;
+  margin:10px 0;
+  max-width:80%;
+  animation:pop .4s;
+}
+.me{
+  background:white;
+  color:#ff4d6d;
+  margin-left:auto;
+}
+
+@keyframes pop{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1}
+}
+
+.heart{
+  text-align:center;
+  font-size:48px;
+  animation:beat 1s infinite;
+}
+
+.btn{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ROSES */
+.rose{
+  position:absolute;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(700px) rotate(360deg)}
+}
+
+/* FIREWORK */
+.spark{
+  position:absolute;
+  font-size:18px;
+  animation:boom 1.5s ease-out forwards;
+}
+@keyframes boom{
+  to{
+    transform:translateY(-200px) scale(2);
+    opacity:0;
+  }
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.015)}
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- LOCK -->
+<div class="lock" id="lock">
+  <h1>🔒 Private</h1>
+  <p>Only for Nibedita</p>
+  <div class="unlock" onclick="unlock()">Unlock 🌹</div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <div class="name" id="typing"></div>
+  <div class="chat" id="chat"></div>
+  <div class="heart">❤️</div>
+
+  <button class="btn" onclick="finale()">Open Final Rose</button>
+
+</div>
+</div>
+
+<!-- 🎵 ADD YOUR MUSIC FILE HERE -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* UNLOCK */
+function unlock(){
+  document.getElementById("lock").style.display="none";
+  document.getElementById("main").classList.add("show");
+  document.getElementById("music").play();
+  typeName();
+  chatFlow();
+  roseRain();
+}
+
+/* NAME TYPE */
+let name="Nibedita";
+let i=0;
+function typeName(){
+  if(i<name.length){
+    document.getElementById("typing").innerHTML+=name[i];
+    i++;
+    setTimeout(typeName,140);
+  }
+}
+
+/* CHAT */
+let lines=[
+"Hey Nibedita 🌹",
+"I wanted to send you something different today…",
+"Not just a message.",
+"A small moment.",
+"A rose.",
+"And a smile 🙂"
+];
+
+function chatFlow(){
+  let chat=document.getElementById("chat");
+  lines.forEach((t,idx)=>{
+    setTimeout(()=>{
+      let d=document.createElement("div");
+      d.className="msg me";
+      d.innerText=t;
+      chat.appendChild(d);
+      chat.scrollTop=chat.scrollHeight;
+    },900*(idx+1));
+  });
+}
+
+/* ROSE RAIN */
+function roseRain(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*330+"px";
+    r.style.animationDuration=(3+Math.random()*4)+"s";
+    document.querySelector(".app").appendChild(r);
+    setTimeout(()=>r.remove(),7000);
+  },250);
+}
+
+/* FINAL */
+function finale(){
+
+  for(let i=0;i<60;i++){
+    let r=document.createElement("div");
+    r.innerHTML="🌹";
+    r.className="rose";
+    r.style.left=Math.random()*330+"px";
+    r.style.top="350px";
+    r.style.fontSize=(18+Math.random()*40)+"px";
+    r.style.animationDuration=(2+Math.random()*3)+"s";
+    document.querySelector(".app").appendChild(r);
+    setTimeout(()=>r.remove(),5000);
+  }
+
+  setTimeout(showFinalMessage,1200);
+}
+
+/* FINAL MESSAGE */
+function showFinalMessage(){
+
+  let overlay=document.createElement("div");
+  overlay.style.position="absolute";
+  overlay.style.inset="0";
+  overlay.style.background="rgba(0,0,0,0.7)";
+  overlay.style.display="flex";
+  overlay.style.flexDirection="column";
+  overlay.style.alignItems="center";
+  overlay.style.justifyContent="center";
+  overlay.style.textAlign="center";
+  overlay.style.padding="30px";
+  document.querySelector(".app").appendChild(overlay);
+
+  let rose=document.createElement("div");
+  rose.innerHTML="🌹";
+  rose.style.fontSize="70px";
+  overlay.appendChild(rose);
+
+  let text=document.createElement("div");
+  text.style.fontSize="24px";
+  text.style.marginTop="10px";
+  text.style.fontFamily="'Dancing Script'";
+  overlay.appendChild(text);
+
+  let msg="Happy Rose Day, Nibedita 🌹";
+
+  let i=0;
+  function type(){
+    if(i<msg.length){
+      text.innerHTML+=msg[i];
+      i++;
+      setTimeout(type,60);
+    }else{
+      text.innerHTML+="<br><br>— Abhijeet";
+    }
+  }
+  type();
+}
+</script>
+
+</body>
+</html>
+
